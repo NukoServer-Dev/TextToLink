@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="テキストを期限付きで共有できるシンプルなサービスです。">
+    <title>TextToLink | 期限付きテキスト共有</title>
+    <link rel="stylesheet" href="/app.css">
+    <script type="module" src="/app.js"></script>
+    <link rel="icon" href="/icon.png" type="image/png">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="TextToLink ホームへ">
+                <span class="brand-mark" aria-hidden="true">🔗</span>
+                <span>TextToLink</span>
+            </a>
+            <span class="tagline">期限付きテキスト共有</span>
+        </header>
+
+        <main class="main">
+            <noscript>
+                <section class="card">
+                    <p class="error">このサービスを利用するには JavaScript を有効にしてください。</p>
+                </section>
+            </noscript>
+
+            <section id="create-view" class="card" aria-labelledby="create-title" hidden>
+                <h1 id="create-title">テキストを共有する</h1>
+                <p class="lead">テキストを入力して、有効期限付きのリンクを作成します。期限が切れると自動的に削除されます。</p>
+
+                <form id="create-form" novalidate>
+                    <div class="field">
+                        <div class="field-heading">
+                            <label for="text">共有するテキスト</label>
+                            <span id="counter" class="counter" aria-live="polite">0 / 2000</span>
+                        </div>
+                        <textarea id="text" rows="9" maxlength="2000" placeholder="ここに共有したいテキストを入力してください..." spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="expiry">保存する期間</label>
+                            <select id="expiry">
+                                <option value="1">1時間</option>
+                                <option value="3">3時間</option>
+                                <option value="6">6時間</option>
+                                <option value="24" selected>24時間（1日）</option>
+                                <option value="72">72時間（3日）</option>
+                            </select>
+                        </div>
+
+                        <div class="field checkbox-field">
+                            <label class="checkbox-label" for="one-time">
+                                <input type="checkbox" id="one-time">
+                                <span>1回だけ表示する</span>
+                            </label>
+                            <p class="hint">有効にすると、最初の閲覧後にテキストは削除されます。</p>
+                        </div>
+                    </div>
+
+                    <p id="form-error" class="error" role="alert" hidden></p>
+
+                    <div class="actions">
+                        <button type="submit" id="create-button" class="button button-primary">リンクを作成</button>
+                    </div>
+                </form>
+
+                <section id="result" class="result" aria-labelledby="result-title" hidden>
+                    <h2 id="result-title" class="result-title">リンクを作成しました</h2>
+                    <div class="field">
+                        <label for="share-url">共有リンク</label>
+                        <div class="input-group">
+                            <input type="text" id="share-url" readonly>
+                            <button type="button" class="button button-secondary" data-copy-target="share-url">コピー</button>
+                        </div>
+                    </div>
+                    <p id="result-meta" class="meta"></p>
+                    <button type="button" id="reset-button" class="button button-ghost">別のテキストを共有</button>
+                </section>
+            </section>
+
+            <section id="view-view" class="card" aria-labelledby="view-title" hidden>
+                <h1 id="view-title">共有されたテキスト</h1>
+
+                <div id="view-info">
+                    <div class="meta-row">
+                        <span>有効期限</span>
+                        <time id="expires-at"></time>
+                    </div>
+                    <div class="meta-row">
+                        <span>残り時間</span>
+                        <strong id="countdown">計算中...</strong>
+                    </div>
+                    <p id="one-time-note" class="notice" hidden>このテキストは1回限りです。ページを再読み込みすると表示できなくなります。</p>
+
+                    <div class="text-heading">
+                        <span>本文</span>
+                        <button type="button" class="button button-secondary button-small" data-copy-target="shared-text">コピー</button>
+                    </div>
+                    <pre id="shared-text" class="text-box" tabindex="0"></pre>
+                </div>
+
+                <div id="view-error" class="error-box" role="alert" hidden>
+                    <p id="view-error-message"></p>
+                    <a class="button button-primary" href="/">トップへ戻る</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>共有したテキストは有効期限を過ぎると自動的に削除されます。</p>
+        </footer>
+    </div>
+</body>
+</html>
